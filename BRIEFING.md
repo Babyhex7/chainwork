@@ -93,12 +93,13 @@ Berdasarkan pemetaan build peserta lain di DoraHacks QDay:
 
 ## 6. Action Plan Menuju Submission (11 Des 2026, 15:00 WIB)
 
-- [ ] **Phase 1 — Network & Starter Kit Setup**
-  - Ambil detail RPC Aevum Testnet (`44005`), Explorer URL, alamat token `tUSD8`, dan faucet dari Discord resmi QDay/Aevum.
-- [ ] **Phase 2 — Smart Contract & Unit Tests**
-  - Implementasi `ChainWorkEscrow.sol` + test lengkap (*happy path*, *proof-gate enforcement*, *cascade refund on timeout*, *over-cap revert*, *kill-switch*).
-  - Deploy & verifikasi source code ke Aevum Testnet (`44005`).
-- [ ] **Phase 3 — Frontend Interaktif & End-to-End Integration**
-  - Bangun UI Next.js dengan visualisasi pipeline 3-agent + koneksi wallet ke Aevum Testnet + simulasi skenario demo.
+- [x] **Phase 1 — Network & Starter Kit Setup**
+  - RPC `https://rpc-test.qday.info` (HTTPS only), Explorer `https://explorer-test.qday.info`, tUSD8 `0x456569838f1d43009A91ebA4263147Afd7233483` (**6 desimal**, EIP-2612 permit, domain `tUSD8`/`2`), EVM **Shanghai**, `eth_getLogs` maks 1.000 blok. Sumber: `qday-io/aevum-starter-kit`.
+- [x] **Phase 2 — Smart Contract & Unit Tests**
+  - `ChainWorkEscrow.sol` (DAG via bitmask dependensi, permit lock, proof EIP-712 gasless, cascade refund per cabang, kill-switch) + `AgentRegistry.sol` (ERC-8004-style). 30 test lulus termasuk fuzz invariant dana; coverage escrow 100% baris.
+  - [ ] Deploy ke Aevum Testnet (`make deploy-aevum`). Verifier explorer sedang down → cantumkan link source + commit di README.
+- [x] **Phase 3 — Frontend Interaktif & End-to-End Integration**
+  - Next.js 16 + wagmi 3: landing, console (composer + registry), halaman job (DAG live, inspector, skenario Happy path / Timeout / Over-cap / Skip-the-queue, kill-switch, audit trail). Teruji end-to-end di anvil.
 - [ ] **Phase 4 — Live Deployment, Docs & Submission**
-  - Deploy frontend (Vercel), rapikan `README.md` (contract address, explorer links, arsitektur, cara jalanin lokal), rekam demo singkat, dan submit ke DoraHacks sebelum **11 Des 2026, 15:00 WIB**.
+  - [x] README + `docs/DEMO.md` (naskah demo 4 menit).
+  - [ ] Deploy Vercel (root `web`), isi alamat kontrak + URL di README, rekam demo, submit ke DoraHacks sebelum **11 Des 2026, 15:00 WIB**.

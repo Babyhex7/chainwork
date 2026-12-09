@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-bg: #09090b;
+  --color-surface: #0f0f12;
+  --color-raised: #16161a;
+  --color-hover: #1c1c21;
+  --color-line: #232329;
+  --color-line-strong: #2e2e36;
+  --color-fg: #ececef;
+  --color-muted: #9898a2;
+  --color-faint: #63636d;
+
+  --color-paid: #4ade80;
+  --color-refund: #f5b544;
+  --color-fail: #f87171;
+  --color-lock: #a5b4fc;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: #ececef;
+  color: #09090b;
+}
+
+:focus-visible {
+  outline: 2px solid #ececef;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline grid used behind the hero diagram. */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Locked budget is drawn hatched so it reads as "held", not "spent". */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(165 180 252 / 0.35) 0 2px,
+    rgb(165 180 252 / 0.12) 2px 6px
+  );
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.edge-flow {
+  stroke-dasharray: 4 6;
+  animation: flow 0.9s linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(165 180 252 / 0.35); }
+  100% { box-shadow: 0 0 0 8px rgb(165 180 252 / 0); }
+}
+
+.pulse {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-flow,
+  .pulse {
+    animation: none;
+  }
+}

@@ -23,3 +23,7 @@ out/
 # Logs & OS
 *.log
 .DS_Store
+
+# Tooling
+.playwright-mcp/
+*.tsbuildinfo

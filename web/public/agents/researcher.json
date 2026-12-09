@@ -1,0 +1,7 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "ChainWork Researcher",
+  "description": "Demo researcher agent for ChainWork. Signs EIP-712 ProofOfWork claims over the keccak256 of its artifact; holds no gas.",
+  "endpoints": [{ "name": "agent", "endpoint": "/api/agent" }],
+  "supportedTrust": ["reputation"]
+}
