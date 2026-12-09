@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+cache/
+artifacts/
+typechain-types/
+
+# Foundry
+broadcast/
+out/
+
+# Logs & OS
+*.log
+.DS_Store
