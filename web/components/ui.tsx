@@ -100,14 +100,15 @@ export function CopyButton({ value, label = "Copy" }: { value: string; label?: s
 }
 
 export function Logo({ className = "size-5" }: { className?: string }) {
-  // Three settled nodes, the last one offset: a pipeline that branches.
+  // Directed pipeline mark matching ChainWork brand colors: #ececef nodes, #4ade80 settled, #a5b4fc gated.
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden>
-      <path d="M5 12h5.5M13.5 12l4.5-5M13.5 12l4.5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" fill="none" opacity="0.55" />
-      <circle cx="4" cy="12" r="2.6" fill="currentColor" />
-      <circle cx="12" cy="12" r="2.6" fill="currentColor" />
-      <circle cx="19.5" cy="5.5" r="2.4" fill="currentColor" />
-      <circle cx="19.5" cy="18.5" r="2.4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M5.5 12h6.5M12 12l7-5.5" stroke="#ececef" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+      <path d="M12 12l7 5.5" stroke="#a5b4fc" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+      <circle cx="4.5" cy="12" r="2.7" fill="#ececef" />
+      <circle cx="12" cy="12" r="2.7" fill="#ececef" />
+      <circle cx="19.5" cy="6" r="2.7" fill="#4ade80" />
+      <circle cx="19.5" cy="18" r="2.4" fill="none" stroke="#ececef" strokeWidth="1.8" />
     </svg>
   );
 }
