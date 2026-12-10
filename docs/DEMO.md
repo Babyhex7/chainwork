@@ -1,5 +1,7 @@
 # Demo Day script (4 minutes)
 
+> Ini untuk pitch **live**. Storyboard video submission (±3 menit, lengkap dengan gaya, data bersumber, dan daftar adegan) ada di [VIDEO.md](./VIDEO.md).
+
 Prepare before going on stage:
 
 - Wallet on Aevum testnet with ≥ 300 tUSD8 and some tQDAY.

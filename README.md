@@ -12,7 +12,7 @@ A creator locks one budget for a job split into stages, one stage per agent. The
 | ChainWorkEscrow | [`0xEef0569B3D208dE9e43C38975Bf1e46Fcf341C4e`](https://explorer-test.qday.info/address/0xEef0569B3D208dE9e43C38975Bf1e46Fcf341C4e) |
 | AgentRegistry | [`0xa55107624ed24Cc6C708213fC2Ef17e0aBF40A18`](https://explorer-test.qday.info/address/0xa55107624ed24Cc6C708213fC2Ef17e0aBF40A18) |
 | tUSD8 | [`0x456569838f1d43009A91ebA4263147Afd7233483`](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483) |
-| Demo script | [docs/DEMO.md](docs/DEMO.md) |
+| Demo script | [docs/DEMO.md](docs/DEMO.md) · video storyboard [docs/VIDEO.md](docs/VIDEO.md) |
 
 ---
 
