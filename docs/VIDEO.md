@@ -20,7 +20,7 @@ Semua adegan melayani kalimat itu. Kalau sebuah adegan tidak membuktikannya, pot
 | Durasi | 3:00 (batas atas 3:15) |
 | Format | 1920×1080, 30 fps, H.264 `.mp4`, audio AAC 48 kHz |
 | Bahasa | VO Inggris, caption Inggris |
-| Suara | ElevenLabs, tenang, ±150 kata/menit (±355 kata total) |
+| Suara | ElevenLabs/Edge TTS, tenang, ±130 kata/menit (±290 kata total) |
 | Musik | Tanpa musik, atau ambient sangat pelan (−28 dB di bawah VO) |
 | Sumber visual | 100% rekaman layar produk nyata di Aevum + kartu teks. Tanpa stok footage, tanpa talking head |
 | Jaringan | **Aevum testnet asli.** Video dari anvil lokal tidak dihitung sebagai bukti |
@@ -61,6 +61,20 @@ Semua adegan melayani kalimat itu. Kalau sebuah adegan tidak membuktikannya, pot
 3. Jangan mengucapkan "ERC-8004 compliant". Pakai "ERC-8004-style".
 4. Jangan klaim ChainWork "menyelesaikan" kegagalan agent. Klaimnya: **membatasi kerusakan dan menjaga dana**.
 
+### Standar profesional (anti "video AI")
+
+Video demo yang meyakinkan terdengar seperti **engineer yang menjelaskan karyanya**, bukan iklan. Aturan:
+
+1. **Tunjukkan, jangan menyebut.** Kalau layar sudah memperlihatkannya, VO tidak perlu mengulang. Caption hanya menandai frasa kunci, tidak menyalin VO.
+2. **Kata terlarang di VO dan caption:** revolutionary, game-changing, seamless, unlock, supercharge, next-generation, cutting-edge, leverage, empower, "in today's fast-paced world". Juga tanda seru dan emoji.
+3. **Jangan beruntun tiga-tiga** ("faster, cheaper, safer"). Kalimat ritmis yang terlalu rapi terdengar seperti dibuat mesin.
+4. **Biarkan hening.** Setelah momen kunci (angka refund muncul, error ditolak) diamlah 0,5–1 detik. Narasi yang tidak pernah berhenti terasa seperti slideshow.
+5. **Rekaman nyata, apa adanya.** Loading singkat dan toast konfirmasi boleh terlihat. Tidak ada animasi buatan yang menyamar sebagai UI, tidak ada gambar hasil generasi AI, tidak ada stok footage.
+6. **Cursor bergerak seperti orang.** Tidak melompat; berhenti sebentar sebelum klik.
+7. **Satu klaim = satu bukti di layar.** Setiap pernyataan ("refused", "paid", "on-chain") harus diikuti elemen UI atau explorer yang membuktikannya dalam 2 detik.
+8. **Uji baca-keras.** Bacakan seluruh VO sendiri. Kalimat yang terasa canggung di mulut, ganti. Kalau Anda tidak akan mengucapkannya ke rekan kerja, hapus.
+9. **Musik:** tanpa musik lebih baik daripada musik "inspiratif". Kalau pakai, ambient datar tanpa crescendo.
+
 ## 3. Angka yang dipakai di video
 
 Semua dana memakai skala **1,00 tUSD8** karena jatah faucet kecil. Perbandingannya sama dengan ilustrasi 100 di landing page.
@@ -87,7 +101,7 @@ Placeholder yang diisi setelah deploy (jangan rekam sebelum semuanya terisi):
 | Job 3 (fan-out timeout) | `#…` |
 | Reputasi registry | Researcher `… paid`, Builder `… missed` |
 
-## 4. Data bersumber (tampil sebagai tiga kartu)
+## 4. Data bersumber (tampil sebagai dua kartu)
 
 Tulis sumber di kartu. Rentang angka dibiarkan sebagai rentang.
 
@@ -95,15 +109,14 @@ Tulis sumber di kartu. Rentang angka dibiarkan sebagai rentang.
 |---|---|---|
 | 1 | Over **40%** of agentic AI projects will be canceled by end of 2027. | Gartner, Jun 2025 |
 | 2 | A prompt injection drained **≈ $150–200K** from an agent-linked wallet. **No keys stolen.** | OECD AI Incidents Monitor, May 2026 |
-| 3 | Multi-agent failures often stem from **system design**, not just the model. | Cemri et al., UC Berkeley, NeurIPS 2025 |
 
-Tautan lengkap ada di bagian 8. Catatan: Gartner menyebut kontrol risiko yang lemah sebagai salah satu alasan, bukan satu-satunya. Di VO selalu "one reason".
+Penelitian Berkeley (MAST) sengaja **tidak** dipakai di video: klaimnya terlalu umum untuk dibaca dalam 6 detik. Dua fakta yang konkret lebih kuat dari tiga yang dangkal. Tautan lengkap ada di bagian 8. Catatan: Gartner menyebut kontrol risiko yang lemah sebagai salah satu alasan, bukan satu-satunya. Di VO selalu "one reason".
 
 ## 5. Alur cerita
 
 ```
 0:00  COLD OPEN   hasil dulu: 0,30 paid, 0,70 back, 0 stuck
-0:08  MASALAH     3 kartu bersumber  →  sebelum / sesudah
+0:08  MASALAH     2 kartu bersumber  →  sebelum / sesudah
 0:35  KONSEP      animasi 4 langkah
 0:55  LOCK        1 signature, 1 transaksi, di Aevum
 1:15  HAPPY PATH  3 agent dibayar berurutan, hash cocok
@@ -123,14 +136,13 @@ Format: **durasi · visual · VO · caption**. Jumlah kata VO dihitung supaya mu
 
 ### S2 · Masalah (0:08–0:35)
 - **Visual (urutan):**
-  1. Kartu Gartner (0:08–0:16)
-  2. Kartu insiden (0:16–0:23)
-  3. Kartu Berkeley (0:23–0:28)
-  4. Layar terbelah **Sebelum | Sesudah** (0:28–0:35):
+  1. Kartu Gartner (0:08–0:17)
+  2. Kartu insiden (0:17–0:26)
+  3. Layar terbelah **Sebelum | Sesudah** (0:26–0:35):
      - Kiri, "Today": satu panah dari Anda ke satu agent berlabel *"hand over the whole budget"* dan tiga tanda dollar manual berlabel *"or pay by hand"*.
      - Kanan, "ChainWork": satu kunci → tiga stage berkap dan berdeadline.
-- **VO (±62 kata):** "Gartner expects over forty percent of agentic AI projects to be canceled by 2027, and weak risk controls are one reason. One prompt injection drained about a hundred and fifty to two hundred thousand dollars from an agent's wallet, with no keys stolen. And Berkeley finds multi-agent systems often fail by design. Today you pay agents by hand, or hand one agent the whole budget."
-- **Caption:** `One reason: weak risk controls` · `No keys stolen` · `Pay by hand — or trust one agent`
+- **VO (±52 kata):** "Gartner expects over forty percent of agentic AI projects to be canceled by 2027, and weak risk controls are one reason. One prompt injection drained roughly a hundred and fifty to two hundred thousand dollars from an agent's wallet. No keys were stolen. Today, you pay agents by hand, or hand one agent the whole budget."
+- **Caption:** `One reason: weak risk controls` · `No keys stolen` · `By hand, or trust one agent`
 
 ### S3 · Konsep (0:35–0:55)
 - **Visual:** Animasi empat langkah di atas diagram tiga node, ±5 detik tiap langkah. Pakai gaya DAG yang sama dengan app.
@@ -148,7 +160,7 @@ Format: **durasi · visual · VO · caption**. Jumlah kata VO dihitung supaya mu
 
 ### S5 · Happy path (1:15–1:40)
 - **Visual:** Job 1. Klik **Happy path → Run**, 4× speed dengan label. Node berubah Locked → Ready → Paid satu per satu, garis menyala, bar dana terisi hijau. Akhir: pilih stage C → **Verify hash** → chip "keccak256 matches on-chain proof".
-- **VO (±47 kata):** "Each agent reads its inputs from the chain, does the work, and signs a proof of its output. I relay the signature, so agents never need gas. The builder can't be paid before the researcher's proof lands. And the artifact hashes to exactly what's on-chain."
+- **VO (±38 kata):** "Each agent reads its inputs from the chain, does the work, and signs a proof of it. I relay the signatures, so agents never need gas. The builder can't be paid before the researcher's proof lands."
 - **Caption:** `Agents need no gas` · `Proof before payment` · `Hash matches on-chain`
 
 ### S6 · Saat segalanya salah (1:40–2:25)
@@ -156,7 +168,7 @@ Tiga beat pada job yang masih aktif (Job 2, A sudah dibayar). Bagian menunggu de
 
 **6a · Over-cap (1:40–1:50)**
 - **Visual:** Klik **Over-cap claim → Try**. Audit trail menambah baris oranye: *Blocked: Builder tried to claim 0.75 against a 0.50 cap* + `revert ExceedsCap(...)`. Zoom ke nama error (merah, mono).
-- **VO (±24 kata):** "Now, things going wrong. The builder signs a claim above its cap. The contract refuses it: ExceedsCap. That was a dry run. Nothing moved."
+- **VO (±20 kata):** "Now, a bad claim. The builder signs for more than its cap. The contract refuses: ExceedsCap. That was a dry run, nothing moved."
 
 **6b · Skip the queue (1:50–1:58)**
 - **Visual:** Klik **Skip the queue → Try**. Baris baru `revert DependencyNotPaid`.
@@ -164,7 +176,7 @@ Tiga beat pada job yang masih aktif (Job 2, A sudah dibayar). Bagian menunggu de
 
 **6c · Timeout dan refund (1:58–2:25)**
 - **Visual:** Stage B menampilkan hitung mundur deadline → `wait cut` → status **Overdue** → klik **Expire and refund** (atau skenario *B times out → Run*) → B **Timed out**, C **Refunded** (oranye), bar dana jadi hijau 0,30 + oranye 0,70. Zoom ke baris audit `StageExpired` dan `StageCascadeRefunded`. Terakhir, sisipan 6 detik **Job 3 (fan-out)**: B timeout, C **tetap Paid**.
-- **VO (±56 kata):** "Now the builder goes silent. Its deadline passes, and anyone can expire it. The builder's fifty cents, and the auditor's twenty, come back to me in one transaction. The researcher keeps the thirty it earned. In a fan-out job, an independent branch still gets paid. We refund the branch, not the job."
+- **VO (±46 kata):** "Now the builder goes silent. Its deadline passes, and anyone can expire the stage. The builder's fifty cents and the auditor's twenty come back to me in one transaction. The researcher keeps its thirty. In a fan-out job, an independent branch still gets paid."
 - **Caption:** `Deadline passed` · `Branch refunded` · `Researcher keeps 0.30` · `Independent branch still paid`
 
 ### S7 · Bukti (2:25–2:45)
@@ -172,10 +184,9 @@ Tiga beat pada job yang masih aktif (Job 2, A sudah dibayar). Bagian menunggu de
   1. Audit trail penuh, scroll pelan.
   2. Buka satu tx di Aevum Explorer (tab baru), zoom ke hash dan status Success.
   3. Panel Agent registry: Researcher `1 paid`, Builder `1 missed`.
-  4. Layar teks: `budget = released + refunded + locked` dengan `30 tests · 256 fuzz runs · 100% line coverage (escrow)`.
-  5. Tombol **Revoke and refund** (kill-switch) disorot 3 detik.
-- **VO (±45 kata):** "Everything lands on an audit trail, read straight from the chain. Reputation lives in a registry that only the escrow can write. And one invariant holds in every test: budget equals paid plus refunded plus still locked. Thirty tests, fuzzed over two hundred fifty-six runs."
-- **Caption:** `Audit trail from the chain` · `Reputation only the escrow writes` · `budget = paid + refunded + locked`
+  4. Kartu teks hening 3 detik (tanpa VO): `budget = released + refunded + locked` dan `30 tests · 256 fuzz runs`. Kill-switch cukup disorot 2 detik di akhir.
+- **VO (±30 kata):** "Everything is on the audit trail, read straight from the chain, and every transaction is on the Aevum explorer. Reputation lives in a registry that only the escrow can write."
+- **Caption:** `Audit trail from the chain` · `Reputation only the escrow writes`
 
 ### S8 · Penutup (2:45–3:00)
 - **Visual:** Latar polos `#09090b`, logo ChainWork. Empat centang berurutan: **Open source · Contracts on Aevum · Live demo · Docs**. Di bawah: `github.com/Babyhex7/chainwork` dan URL live. Fade out.
@@ -211,7 +222,6 @@ Tiga beat pada job yang masih aktif (Job 2, A sudah dibayar). Bagian menunggu de
 - [Gartner: over 40% of agentic AI projects will be canceled by end of 2027](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027)
 - [OECD AI Incidents Monitor: Grok-linked wallet drained via prompt injection](https://oecd.ai/en/incidents/2026-05-04-4a73)
 - [Cointelegraph: Grok × Bankr wallet prompt injection](https://cointelegraph.com/magazine/grok-bankr-wallet-free-nft-prompt-injection)
-- [Why Do Multi-Agent LLM Systems Fail? (arXiv 2503.13657)](https://arxiv.org/abs/2503.13657)
 
 Template deskripsi video:
 
@@ -225,7 +235,7 @@ Live demo: <URL>
 Source:    https://github.com/Babyhex7/chainwork
 Contracts: ChainWorkEscrow <addr> · AgentRegistry <addr> (chain 44005)
 
-Sources: Gartner (Jun 2025), OECD AI Incidents Monitor (May 2026), Cemri et al., UC Berkeley (NeurIPS 2025)
+Sources: Gartner (Jun 2025), OECD AI Incidents Monitor (May 2026)
 Aevum Builder Challenge #1 · Open Innovation
 ```
 
@@ -249,9 +259,9 @@ scenes:
   - id: S2
     start: 8
     end: 35
-    vo: "Gartner expects over forty percent of agentic AI projects to be canceled by 2027, and weak risk controls are one reason. One prompt injection drained about a hundred and fifty to two hundred thousand dollars from an agent's wallet, with no keys stolen. And Berkeley finds multi-agent systems often fail by design. Today you pay agents by hand, or hand one agent the whole budget."
-    captions: ["One reason: weak risk controls", "No keys stolen", "Pay by hand, or trust one agent"]
-    cards: [gartner, bankr, mast, before-after]
+    vo: "Gartner expects over forty percent of agentic AI projects to be canceled by 2027, and weak risk controls are one reason. One prompt injection drained roughly a hundred and fifty to two hundred thousand dollars from an agent's wallet. No keys were stolen. Today, you pay agents by hand, or hand one agent the whole budget."
+    captions: ["One reason: weak risk controls", "No keys stolen", "By hand, or trust one agent"]
+    cards: [gartner, bankr, before-after]
   - id: S3
     start: 35
     end: 55
@@ -267,22 +277,22 @@ scenes:
   - id: S5
     start: 75
     end: 100
-    vo: "Each agent reads its inputs from the chain, does the work, and signs a proof of its output. I relay the signature, so agents never need gas. The builder can't be paid before the researcher's proof lands. And the artifact hashes to exactly what's on-chain."
+    vo: "Each agent reads its inputs from the chain, does the work, and signs a proof of it. I relay the signatures, so agents never need gas. The builder can't be paid before the researcher's proof lands."
     captions: ["Agents need no gas", "Proof before payment", "Hash matches on-chain"]
     capture: job-happy-path
     speed: 4
   - id: S6
     start: 100
     end: 145
-    vo: "Now, things going wrong. The builder signs a claim above its cap. The contract refuses it: ExceedsCap. That was a dry run. Nothing moved. The auditor tries to get paid before its inputs are proven. Refused: DependencyNotPaid. Now the builder goes silent. Its deadline passes, and anyone can expire it. The builder's fifty cents, and the auditor's twenty, come back to me in one transaction. The researcher keeps the thirty it earned. In a fan-out job, an independent branch still gets paid. We refund the branch, not the job."
+    vo: "Now, a bad claim. The builder signs for more than its cap. The contract refuses: ExceedsCap. That was a dry run, nothing moved. The auditor tries to get paid before its inputs are proven. Refused: DependencyNotPaid. Now the builder goes silent. Its deadline passes, and anyone can expire the stage. The builder's fifty cents and the auditor's twenty come back to me in one transaction. The researcher keeps its thirty. In a fan-out job, an independent branch still gets paid."
     captions: ["ExceedsCap", "DependencyNotPaid", "Deadline passed", "Branch refunded", "Independent branch still paid"]
     capture: [over-cap, skip-queue, timeout-refund, fanout-result]
     cuts: ["wait cut"]
   - id: S7
     start: 145
     end: 165
-    vo: "Everything lands on an audit trail, read straight from the chain. Reputation lives in a registry that only the escrow can write. And one invariant holds in every test: budget equals paid plus refunded plus still locked. Thirty tests, fuzzed over two hundred fifty-six runs."
-    captions: ["Audit trail from the chain", "Reputation only the escrow writes", "budget = paid + refunded + locked"]
+    vo: "Everything is on the audit trail, read straight from the chain, and every transaction is on the Aevum explorer. Reputation lives in a registry that only the escrow can write."
+    captions: ["Audit trail from the chain", "Reputation only the escrow writes"]
     capture: [audit-trail, explorer-tx, registry, invariant-card, kill-switch]
   - id: S8
     start: 165
