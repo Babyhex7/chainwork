@@ -12,8 +12,8 @@ import { tokenAbi } from "@/lib/token";
 import { Button, CopyButton, Logo } from "./ui";
 
 const NAV = [
-  { href: "/app", label: "Console" },
-  { href: "/#how-it-settles", label: "How it settles" },
+  { href: "/app", label: "Console", mobile: true },
+  { href: "/#how-it-settles", label: "How it settles", mobile: false },
 ];
 
 function NavLinks({ pathname }: { pathname?: string }) {
@@ -21,7 +21,7 @@ function NavLinks({ pathname }: { pathname?: string }) {
     <Link
       key={n.href}
       href={n.href}
-      className={`rounded-md px-2.5 py-1.5 text-sm transition-colors ${pathname === n.href ? "text-fg" : "text-muted hover:text-fg"}`}
+      className={`rounded-md px-2.5 py-1.5 text-sm transition-colors ${n.mobile ? "" : "hidden sm:block"} ${pathname === n.href ? "text-fg" : "text-muted hover:text-fg"}`}
     >
       {n.label}
     </Link>
@@ -40,11 +40,11 @@ export function Header() {
           <Logo className="size-5" />
           ChainWork
         </Link>
-        <nav className="hidden items-center gap-1 sm:flex">
+        <nav className="flex items-center gap-1">
           <Suspense fallback={<NavLinks />}>
             <ActiveNavLinks />
           </Suspense>
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className="rounded-md px-2.5 py-1.5 text-sm text-muted hover:text-fg">
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className="hidden rounded-md px-2.5 py-1.5 text-sm text-muted hover:text-fg sm:block">
             Source
           </a>
         </nav>

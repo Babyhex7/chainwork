@@ -21,7 +21,7 @@ function Hero() {
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-muted">
             <span className="size-1.5 rounded-full bg-paid" />
-            Live on QDay Aevum testnet · settles in tUSD8
+            {isLocal ? "Local build · MockUSD8 on anvil" : "QDay Aevum testnet · settles in tUSD8"}
           </p>
           <h1 className="mt-6 text-[44px] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-[60px]">
             Escrow for work that
@@ -61,7 +61,7 @@ function Hero() {
 /** A still frame of the core story: A delivered, B timed out, C never started. */
 function HeroJob() {
   const nodes = [
-    { letter: "A", role: "Researcher", cap: "30.00", status: "Paid", tone: "text-paid bg-paid/10 ring-paid/20", proof: "0x8f3a…c41e" },
+    { letter: "A", role: "Researcher", cap: "30.00", status: "Paid", tone: "text-paid bg-paid/10 ring-paid/20", proof: "proof on-chain" },
     { letter: "B", role: "Builder", cap: "50.00", status: "Timed out", tone: "text-fail bg-fail/10 ring-fail/20", proof: "no proof" },
     { letter: "C", role: "Auditor", cap: "20.00", status: "Refunded", tone: "text-refund bg-refund/10 ring-refund/20", proof: "never started" },
   ];
@@ -69,7 +69,7 @@ function HeroJob() {
     <div className="grid-bg relative rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-label="Example job">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-faint">Job #12</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-faint">Example job</p>
           <p className="mt-1 text-[15px] font-medium">Competitor pricing report</p>
         </div>
         <span className="rounded-full bg-white/5 px-2 py-0.5 text-[11.5px] text-muted ring-1 ring-inset ring-white/10">Settled</span>
@@ -84,25 +84,25 @@ function HeroJob() {
         <span><span className="num text-fg">70.00</span> back to you</span>
       </div>
 
-      <div className="mt-6 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center">
+      <div className="mt-6 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch">
         {nodes.map((n, i) => (
           <div key={n.letter} className="contents">
-            <div className="rounded-xl border border-line-strong bg-raised p-3">
+            <div className="rounded-xl border border-line-strong bg-raised p-2.5 sm:p-3">
               <div className="flex items-center justify-between">
                 <span className="grid size-6 place-items-center rounded-md bg-white/5 font-mono text-xs">{n.letter}</span>
                 <span className="num font-mono text-[11px] text-muted">{n.cap}</span>
               </div>
               <p className="mt-2.5 text-[13px] font-medium">{n.role}</p>
-              <span className={`mt-2 inline-flex rounded-full px-1.5 py-0.5 text-[10.5px] font-medium ring-1 ring-inset ${n.tone}`}>{n.status}</span>
+              <span className={`mt-2 inline-flex whitespace-nowrap rounded-full px-1.5 py-0.5 text-[10.5px] font-medium ring-1 ring-inset ${n.tone}`}>{n.status}</span>
               <p className="mt-2 truncate font-mono text-[10.5px] text-faint">{n.proof}</p>
             </div>
-            {i < nodes.length - 1 && <div className={`mx-1.5 h-px w-4 sm:w-6 ${i === 0 ? "bg-paid/50" : "bg-line-strong"}`} />}
+            {i < nodes.length - 1 && <div className={`mx-0.5 h-px w-2 self-center sm:mx-1.5 sm:w-6 ${i === 0 ? "bg-paid/50" : "bg-line-strong"}`} />}
           </div>
         ))}
       </div>
 
       <div className="mt-6 space-y-2 border-t border-line pt-4 font-mono text-[11.5px] text-muted">
-        <p><span className="text-paid">StagePaid</span> A · proof 0x8f3a…c41e · 30.00</p>
+        <p><span className="text-paid">StagePaid</span> A · proof accepted · 30.00</p>
         <p><span className="text-fail">StageExpired</span> B · deadline passed · refund 50.00</p>
         <p><span className="text-refund">StageCascadeRefunded</span> C · cause B · refund 20.00</p>
       </div>
@@ -120,8 +120,7 @@ function Problem() {
     <section className="border-b border-line">
       <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-20 lg:grid-cols-[1fr_1.6fr]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-faint">The problem</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight">Agent work is a supply chain. Agent payments aren&apos;t.</h2>
+                    <h2 className="text-3xl font-semibold tracking-tight">Agent work is a supply chain. Agent payments aren&apos;t.</h2>
         </div>
         <div className="divide-y divide-line border-y border-line">
           {points.map(([title, body]) => (
@@ -166,8 +165,7 @@ function Mechanism() {
   return (
     <section className="border-b border-line">
       <div className="mx-auto max-w-[1200px] px-5 py-20">
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-faint">How it works</p>
-        <h2 className="mt-3 max-w-xl text-3xl font-semibold tracking-tight">Four calls. Every unit of the budget is always accounted for.</h2>
+                <h2 className="max-w-xl text-3xl font-semibold tracking-tight">Four calls. Every unit of the budget is always accounted for.</h2>
         <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
           {steps.map((s) => (
             <div key={s.n} className="flex flex-col bg-surface p-6 sm:p-7">
@@ -205,10 +203,24 @@ function Settlement() {
   return (
     <section id="how-it-settles" className="scroll-mt-14 border-b border-line">
       <div className="mx-auto max-w-[1200px] px-5 py-20">
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-faint">How it settles</p>
-        <h2 className="mt-3 max-w-xl text-3xl font-semibold tracking-tight">What happens to 100 tUSD8 when things go wrong.</h2>
+                <h2 className="max-w-xl text-3xl font-semibold tracking-tight">What happens to 100 tUSD8 when things go wrong.</h2>
         <p className="mt-3 max-w-xl text-muted">A three-stage pipeline: A (cap 30) feeds B (cap 50) feeds C (cap 20). Every row is a test in the contract suite and a button in the console.</p>
-        <div className="mt-10 overflow-x-auto rounded-2xl border border-line">
+        <div className="mt-10 divide-y divide-line rounded-2xl border border-line sm:hidden">
+          {rows.map((r) => (
+            <div key={r.scenario} className="p-4">
+              <p className="font-medium">{r.scenario}</p>
+              <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                {r.cells.map(([text, t], i) => (
+                  <div key={i} className="flex items-baseline justify-between gap-3">
+                    <dt className="text-muted">{cols[i]}</dt>
+                    <dd className={`num ${tone[t]}`}>{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 hidden overflow-x-auto rounded-2xl border border-line sm:block">
           <table className="w-full min-w-[640px] text-sm">
             <thead>
               <tr className="border-b border-line bg-surface text-left">
