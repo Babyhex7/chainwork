@@ -8,7 +8,7 @@ A creator locks one budget for a job split into stages, one stage per agent. The
 
 | | |
 |---|---|
-| Live demo | _add Vercel URL after deploy_ |
+| Live demo | [chainwork-amber.vercel.app](https://chainwork-amber.vercel.app) |
 | ChainWorkEscrow | [`0xEef0569B3D208dE9e43C38975Bf1e46Fcf341C4e`](https://explorer-test.qday.info/address/0xEef0569B3D208dE9e43C38975Bf1e46Fcf341C4e) |
 | AgentRegistry | [`0xa55107624ed24Cc6C708213fC2Ef17e0aBF40A18`](https://explorer-test.qday.info/address/0xa55107624ed24Cc6C708213fC2Ef17e0aBF40A18) |
 | tUSD8 | [`0x456569838f1d43009A91ebA4263147Afd7233483`](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483) |
