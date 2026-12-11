@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.eq{font-size:76px;font-weight:600;letter-spacing:-.03em}
+.eq .op{color:var(--faint);font-weight:400;margin:0 18px}
+.sub{margin-top:44px;font-size:30px;color:var(--muted)}
+.facts{margin-top:60px;display:flex;gap:28px}
+.f{padding:16px 26px;border-radius:999px;border:1px solid var(--line2);font-size:26px;color:var(--fg)}
+</style></head><body><div class="grid"></div>
+<div class="c">
+  <p class="eq mono in" id="e"><span>budget</span><span class="op">=</span><span class="paid">released</span><span class="op">+</span><span class="refund">refunded</span><span class="op">+</span><span class="lock">locked</span></p>
+  <p class="sub in" id="s">Asserted after every state change in the contract tests.</p>
+  <div class="facts in" id="f"><span class="f mono">30 tests</span><span class="f mono">256 fuzz runs</span><span class="f mono">100% line coverage · escrow</span></div>
+</div>
+<script src="timeline.js"></script>
+<script>
+  cue(0.2, () => on("#e")); cue(0.9, () => on("#s")); cue(1.5, () => on("#f"));
+  window.SCENE_LENGTH = 4.6;
+</script></body></html>

@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.wrap{position:absolute;left:200px;right:200px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.big{font-size:230px;font-weight:600;letter-spacing:-.045em;line-height:.95}
+.lead{font-size:50px;line-height:1.25;letter-spacing:-.015em;color:var(--muted);max-width:1300px;margin-top:34px}
+.lead b{color:var(--fg);font-weight:500}
+.note{font-size:40px;margin-top:44px;letter-spacing:-.01em}
+.chip{display:inline-flex;align-items:center;gap:16px;margin-top:48px;padding:16px 28px;border-radius:999px;font-size:36px;font-weight:500;
+  color:var(--fail);background:rgb(248 113 113/.1);box-shadow:inset 0 0 0 2px rgb(248 113 113/.3)}
+.chip i{width:14px;height:14px;border-radius:50%;background:currentColor}
+.src{position:absolute;left:200px;bottom:110px;font-size:24px;color:var(--faint);letter-spacing:.02em}
+/* before / after */
+.ba{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.col{padding:150px 110px 0;position:relative}
+.col+.col{border-left:1px solid var(--line)}
+.h{font-size:30px;font-weight:500;color:var(--muted);letter-spacing:-.01em}
+.h.fg{color:var(--fg)}
+.opt{margin-top:46px;padding:36px;border:1px solid var(--line2);border-radius:28px;background:var(--surface)}
+.opt p{font-size:34px;font-weight:500;letter-spacing:-.015em}
+.opt small{display:block;margin-top:10px;font-size:26px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:18px;margin-top:28px}
+.node{height:64px;min-width:64px;padding:0 20px;border-radius:16px;border:1.5px solid var(--line2);background:var(--raised);
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:26px;font-weight:500}
+.node .mono{font-size:22px;color:var(--muted)}
+.arrow{height:2px;flex:0 0 46px;background:var(--line2);position:relative}
+.arrow:after{content:"";position:absolute;right:-1px;top:-6px;border:7px solid transparent;border-left:10px solid var(--line2)}
+.tag{font-size:20px;padding:6px 12px;border-radius:999px;color:var(--refund);background:rgb(245 181 68/.1)}
+.danger{color:var(--fail);font-size:24px;margin-left:8px}
+.lockbox{margin-top:46px}
+.lockbox .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.down{width:2px;height:34px;background:var(--line2);margin:12px 0 0 60px}
+.stage{flex:1;padding:26px;border-radius:22px;border:1.5px solid var(--line2);background:var(--surface)}
+.stage .l{display:flex;justify-content:space-between;align-items:center}
+.stage .k{width:44px;height:44px;border-radius:12px;background:rgb(255 255 255/.06);display:grid;place-items:center;font-size:22px}
+.stage .cap{font-size:30px;font-weight:600}
+.stage .meta{margin-top:18px;font-size:22px;color:var(--muted)}
+.pill{display:inline-flex;margin-top:14px;padding:6px 14px;border-radius:999px;font-size:20px;font-weight:500;color:var(--lock);background:rgb(165 180 252/.1)}
+.budget{display:inline-block;padding:22px 30px;border-radius:22px;border:1.5px solid var(--fg);font-size:30px;font-weight:600;white-space:nowrap}
+.rule{margin-top:44px;font-size:30px;color:var(--muted);line-height:1.45}
+.rule b{color:var(--fg);font-weight:500}
+</style></head><body><div class="grid"></div>
+
+<section class="panel" id="p1">
+  <div class="wrap">
+    <div class="big in" id="a1">40%+</div>
+    <p class="lead in" id="a2">of agentic AI projects will be <b>canceled by the end of 2027.</b></p>
+    <p class="note in" id="a3"><span class="muted">One reason given:</span> <span class="fail">weak risk controls.</span></p>
+  </div>
+  <p class="src mono fade" id="a4">Gartner · press release · 25 Jun 2025</p>
+</section>
+
+<section class="panel" id="p2">
+  <div class="wrap">
+    <div class="big in" id="b1">$150–200K</div>
+    <p class="lead in" id="b2">drained from an agent-linked wallet by <b>one prompt injection.</b></p>
+    <div><span class="chip in" id="b3"><i></i>No keys were stolen</span></div>
+  </div>
+  <p class="src mono fade" id="b4">OECD AI Incidents Monitor · May 2026 · reported range</p>
+</section>
+
+<section class="panel" id="p3">
+  <div class="ba">
+    <div class="col">
+      <p class="h in" id="c0">Today</p>
+      <div class="opt in" id="c1">
+        <p>Pay every agent by hand</p>
+        <small>You approve each step. You are the bottleneck.</small>
+        <div class="row">
+          <span class="node">You</span><span class="arrow"></span><span class="node">A</span><span class="tag">approve</span>
+          <span class="arrow"></span><span class="node">B</span><span class="tag">approve</span>
+          <span class="arrow"></span><span class="node">C</span><span class="tag">approve</span>
+        </div>
+      </div>
+      <div class="opt in" id="c2">
+        <p>Or hand one agent the whole budget</p>
+        <small>Every prompt it reads can move all of it.</small>
+        <div class="row">
+          <span class="node">You</span><span class="arrow"></span>
+          <span class="node">Agent <span class="mono">1.00</span></span><span class="danger">one prompt away</span>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <p class="h fg in" id="d0">With ChainWork</p>
+      <div class="lockbox in" id="d1">
+        <span class="budget">Lock <span class="num">1.00</span> tUSD8 once</span>
+        <div class="down"></div>
+        <div class="stages">
+        <div class="stage"><div class="l"><span class="k mono">A</span><span class="cap num">0.30</span></div><div class="meta">cap · deadline</div><span class="pill">Locked</span></div>
+        <div class="stage"><div class="l"><span class="k mono">B</span><span class="cap num">0.50</span></div><div class="meta">cap · deadline</div><span class="pill">Locked</span></div>
+        <div class="stage"><div class="l"><span class="k mono">C</span><span class="cap num">0.20</span></div><div class="meta">cap · deadline</div><span class="pill">Locked</span></div>
+        </div>
+      </div>
+      <p class="rule in" id="d2"><b>Released only on proof.</b> Capped per agent.<br>If one stalls, <span class="refund">its branch comes back to you.</span></p>
+    </div>
+  </div>
+</section>
+
+<script src="timeline.js"></script>
+<script>
+  const t1 = at("One", 2), tToday = at("Today"), tHand = at("hand", 2);
+  cue(0.0, () => on("#p1"));
+  cue(0.25, () => on("#a1"));
+  cue(0.9, () => on("#a2"));
+  cue(1.4, () => on("#a4"));
+  cue(at("weak") - 0.2, () => on("#a3"));
+  cue(t1 - 0.45, () => off("#p1"));
+  cue(t1 - 0.2, () => on("#p2"));
+  cue(t1, () => on("#b1"));
+  cue(t1 + 0.7, () => on("#b2"));
+  cue(t1 + 1.2, () => on("#b4"));
+  cue(at("No") - 0.15, () => on("#b3"));
+  cue(tToday - 0.45, () => off("#p2"));
+  cue(tToday - 0.2, () => on("#p3"));
+  cue(tToday, () => on("#c0"));
+  cue(tToday + 0.4, () => on("#c1"));
+  cue(tHand - 0.6, () => on("#c2"));
+  const tCw = at("ChainWork");
+  cue(tCw - 0.3, () => on("#d0"));
+  cue(tCw + 0.1, () => on("#d1"));
+  cue(at("holds") - 0.2, () => on("#d2"));
+  window.SCENE_LENGTH = vo() + 1.8;
+</script></body></html>

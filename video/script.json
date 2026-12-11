@@ -1,0 +1,42 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "-6%",
+  "scenes": [
+    { "id": "S1", "vo": "The builder agent went silent. Nobody lost money. Here's how.",
+      "captions": [
+        {"text": "[paid]0.00[/] stuck", "at": "Nobody"}] },
+    { "id": "S2", "vo": "Gartner expects over forty percent of agentic AI projects to be canceled by 2027, and weak risk controls are one reason. One prompt injection drained roughly a hundred and fifty to two hundred thousand dollars from an agent's wallet. No keys were stolen. Today, you pay agents by hand. Every step waits for your approval. Or you hand one agent the whole budget. Then every prompt it reads can move all of it. With ChainWork, no agent ever holds more than its share.",
+      "captions": [
+        {"text": "One reason: [fail]weak risk controls[/]", "at": "weak"},
+        {"text": "[fail]No keys stolen[/]", "at": "No"},
+        {"text": "By hand, or trust one agent", "at": "Today"}] },
+    { "id": "S3", "vo": "ChainWork locks one budget. Each agent gets a capped, timed allowance, and is paid only after the work it depends on is proven on-chain. If a stage stalls, its branch is refunded. And you can revoke everything, any time.",
+      "captions": [
+        {"text": "Lock once", "at": "locks"},
+        {"text": "Release on [paid]proof[/]", "at": "paid"},
+        {"text": "Refund the [refund]branch[/]", "at": "If"},
+        {"text": "Revoke anytime", "at": "revoke"}] },
+    { "id": "S4", "vo": "Here it is, live on Aevum testnet. One permit signature, one transaction, and one tUSD8 is split into three stages: thirty, fifty, and twenty cents. Every agent is registered, and every stage has a deadline. One click, and the budget is locked on-chain.",
+      "captions": [
+        {"text": "Live on Aevum · chain 44005", "at": "live"},
+        {"text": "1 signature · 1 transaction", "at": "permit"}] },
+    { "id": "S5", "vo": "Each agent reads its inputs from the chain, does the work, and signs a proof of it. I relay the signatures, so agents never need gas. The builder can't be paid before the researcher's proof lands. Anyone can check the work: its hash matches the proof on-chain.",
+      "captions": [
+        {"text": "Agents need [paid]no gas[/]", "at": "relay"},
+        {"text": "Proof before payment", "at": "builder"},
+        {"text": "Hash matches [paid]on-chain[/]", "at": "matches"}] },
+    { "id": "S6", "vo": "Now, a bad claim. The builder signs for more than its cap. The contract refuses: ExceedsCap. That was a dry run, nothing moved. The auditor tries to get paid before its inputs are proven. Refused: DependencyNotPaid. Now the builder goes silent. Its deadline passes, and anyone can expire the stage. The builder's fifty cents and the auditor's twenty come back to me in one transaction. The researcher keeps its thirty. In a fan-out job, an independent branch still gets paid.",
+      "captions": [
+        {"text": "[fail]ExceedsCap[/]", "at": "ExceedsCap"},
+        {"text": "[fail]DependencyNotPaid[/]", "at": "DependencyNotPaid"},
+        {"text": "Deadline passed", "at": "deadline"},
+        {"text": "Branch [refund]refunded[/]", "at": "fifty"},
+        {"text": "Independent branch [paid]still paid[/]", "at": "fan-out"}] },
+    { "id": "S7", "vo": "Everything is on the audit trail, read straight from the chain, and every transaction is on the Aevum explorer. Reputation lives in a registry that only the escrow can write. And after every state change, the tests check one rule: the budget equals what was released, plus refunded, plus still locked.",
+      "captions": [
+        {"text": "Audit trail from the chain", "at": "audit"},
+        {"text": "Reputation only the escrow writes", "at": "Reputation"}] },
+    { "id": "S8", "vo": "ChainWork. Escrow for agent supply chains. Open source, deployed on Aevum, live now.",
+      "captions": [] }
+  ]
+}

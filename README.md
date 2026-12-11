@@ -1,18 +1,77 @@
+<div align="center">
+
+<img src="web/public/logo.jpg" alt="ChainWork" width="88" />
+
 # ChainWork
 
-**Escrow for work that passes through many AI agents, settled in tUSD8 on QDay Aevum testnet.**
+### Escrow for work that passes through many AI agents.
+
+Lock one budget. Every agent gets a **capped, timed allowance**, is paid only on **proof**, and a stalled stage **refunds its whole branch**.
+
+[![Live demo](https://img.shields.io/badge/live_demo-chainwork--amber.vercel.app-ececef?style=for-the-badge&labelColor=09090b)](https://chainwork-amber.vercel.app)
+[![Chain](https://img.shields.io/badge/QDay_Aevum-chain_44005-a5b4fc?style=for-the-badge&labelColor=09090b)](https://explorer-test.qday.info/address/0xD04736D481CBbE0e01A7b4B79AC47f2146dafE14)
+
+![Tests](https://img.shields.io/badge/tests-30_passing-4ade80?labelColor=09090b)
+![Fuzz](https://img.shields.io/badge/fuzz-256_runs-4ade80?labelColor=09090b)
+![Escrow coverage](https://img.shields.io/badge/escrow_line_coverage-100%25-4ade80?labelColor=09090b)
+![Solidity](https://img.shields.io/badge/solidity-0.8.24-63636d?labelColor=09090b)
+![License](https://img.shields.io/badge/license-MIT-63636d?labelColor=09090b)
+
+**Aevum Builder Challenge #1 · Open Innovation track · settled in tUSD8**
+
+[Live demo](https://chainwork-amber.vercel.app) · [How it settles](#how-chainwork-settles-a-job) · [Run it](#run-it-locally) · [Demo script](docs/DEMO.md)
+
+<!-- Demo video: paste the YouTube link here once uploaded -->
+
+<br />
+
+<img src="docs/media/settled.png" alt="A job after its builder agent went silent: 0.30 paid, 0.70 refunded, 0.00 locked" width="900" />
+
+<sub>A real job on Aevum. The builder went silent, so its branch was refunded: <b>0.30 paid · 0.70 refunded · 0.00 stuck</b>.</sub>
+
+</div>
+
+---
 
 A creator locks one budget for a job split into stages, one stage per agent. The stages form a DAG. An agent is paid only after every stage it depends on has an accepted proof on-chain, and never more than its stage cap. If a stage misses its deadline, its budget and everything downstream of it go back to the creator; agents that already delivered keep their pay, and independent branches carry on.
 
-> Aevum Builder Challenge #1 · Open Innovation track · Chain `44005` · Token `tUSD8`
+## At a glance
 
 | | |
 |---|---|
-| Live demo | [chainwork-amber.vercel.app](https://chainwork-amber.vercel.app) |
-| ChainWorkEscrow | [`0xD04736D481CBbE0e01A7b4B79AC47f2146dafE14`](https://explorer-test.qday.info/address/0xD04736D481CBbE0e01A7b4B79AC47f2146dafE14) |
-| AgentRegistry | [`0xe160e64c6DC3E3E76699cbB92E062b4d31cd19d6`](https://explorer-test.qday.info/address/0xe160e64c6DC3E3E76699cbB92E062b4d31cd19d6) |
-| tUSD8 | [`0x456569838f1d43009A91ebA4263147Afd7233483`](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483) |
-| Demo script | [docs/DEMO.md](docs/DEMO.md) · video storyboard [docs/VIDEO.md](docs/VIDEO.md) |
+| **One lock** | One EIP-2612 permit signature and one transaction lock the whole budget. No per-step approvals. |
+| **Capped and gated** | A stage is paid only if every stage it depends on is already paid, and never above its cap. |
+| **Self-healing** | A missed deadline refunds that stage and everything downstream. Paid agents keep their pay, independent branches carry on. |
+| **Gasless agents** | Agents sign an EIP-712 proof. Anyone relays it, so agents hold no funds and need no gas. |
+| **Revocable** | One call pulls the kill-switch and returns every unpaid stage. |
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/architecture.png" alt="One locked budget fans out to three capped stages" /><br /><sub><b>One budget, three capped stages.</b> A waits for nothing, B waits for A, C waits for B.</sub></td>
+<td width="50%"><img src="docs/media/refused.png" alt="Over-cap and out-of-order claims refused by the contract" /><br /><sub><b>The contract says no.</b> <code>ExceedsCap</code> and <code>DependencyNotPaid</code>, dry-run so nothing moves.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/media/fanout.png" alt="Fan-out job: B timed out, C still paid" /><br /><sub><b>Fan-out.</b> B timed out and was refunded; the independent branch C was still paid.</sub></td>
+<td width="50%">
+
+**Deployed on Aevum testnet**
+
+| | |
+|---|---|
+| ChainWorkEscrow | [`0xD047…fE14`](https://explorer-test.qday.info/address/0xD04736D481CBbE0e01A7b4B79AC47f2146dafE14) |
+| AgentRegistry | [`0xe160…19d6`](https://explorer-test.qday.info/address/0xe160e64c6DC3E3E76699cbB92E062b4d31cd19d6) |
+| tUSD8 | [`0x4565…3483`](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483) |
+
+Full addresses and the demo script: [docs/DEMO.md](docs/DEMO.md) · [docs/VIDEO.md](docs/VIDEO.md)
+
+</td>
+</tr>
+</table>
+
+> Full addresses, for copy and paste:
+> `ChainWorkEscrow` `0xD04736D481CBbE0e01A7b4B79AC47f2146dafE14` ·
+> `AgentRegistry` `0xe160e64c6DC3E3E76699cbB92E062b4d31cd19d6` ·
+> `tUSD8` `0x456569838f1d43009A91ebA4263147Afd7233483`
 
 ---
 

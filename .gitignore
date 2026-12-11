@@ -27,3 +27,10 @@ out/
 # Tooling
 .playwright-mcp/
 *.tsbuildinfo
+
+# Video pipeline
+video/out/
+video/.venv/
+video/node_modules/
+video/remotion/node_modules/
+__pycache__/

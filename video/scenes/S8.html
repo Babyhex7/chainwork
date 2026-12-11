@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.logo{display:flex;align-items:center;gap:26px;font-size:96px;font-weight:600;letter-spacing:-.035em}
+.logo svg{width:96px;height:96px}
+.tag{margin-top:26px;font-size:44px;color:var(--muted);letter-spacing:-.015em}
+.checks{margin-top:80px;display:flex;gap:22px}
+.ck{display:flex;align-items:center;gap:14px;padding:18px 28px;border-radius:18px;border:1px solid var(--line2);background:var(--surface);font-size:28px;font-weight:500}
+.ck i{width:30px;height:30px;border-radius:50%;background:rgb(74 222 128/.14);display:grid;place-items:center}
+.ck i:after{content:"";width:12px;height:7px;border-left:3px solid var(--paid);border-bottom:3px solid var(--paid);transform:rotate(-45deg) translate(1px,-1px)}
+.url{margin-top:70px;font-size:30px;color:var(--muted)}
+.black{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .9s ease}
+.black.on{opacity:1}
+</style></head><body><div class="grid"></div>
+<div class="c">
+  <div class="logo in" id="l">
+    <svg viewBox="0 0 24 24"><path d="M5 12h5.5M13.5 12l4.5-5M13.5 12l4.5 5" stroke="#ececef" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/>
+      <circle cx="4" cy="12" r="2.6" fill="#ececef"/><circle cx="12" cy="12" r="2.6" fill="#ececef"/><circle cx="19.5" cy="5.5" r="2.4" fill="#ececef"/>
+      <circle cx="19.5" cy="18.5" r="2.4" fill="none" stroke="#ececef" stroke-width="1.6"/></svg>
+    ChainWork</div>
+  <p class="tag in" id="t">Escrow for agent supply chains</p>
+  <div class="checks">
+    <span class="ck in" id="k1"><i></i>Open source</span>
+    <span class="ck in" id="k2"><i></i>Contracts on Aevum · 44005</span>
+    <span class="ck in" id="k3"><i></i>Live demo</span>
+    <span class="ck in" id="k4"><i></i>Docs</span>
+  </div>
+  <p class="url mono fade" id="u">github.com/Babyhex7/chainwork</p>
+</div>
+<div class="black" id="b"></div>
+<script src="timeline.js"></script>
+<script>
+  cue(0.15, () => on("#l"));
+  cue(at("Escrow") - 0.1, () => on("#t"));
+  cue(at("Open") - 0.1, () => on("#k1"));
+  cue(at("deployed") - 0.1, () => on("#k2"));
+  cue(at("live") - 0.1, () => on("#k3"));
+  cue(at("live") + 0.35, () => on("#k4"));
+  cue(at("live") + 0.8, () => on("#u"));
+  window.SCENE_LENGTH = vo() + 3.2;
+  cue(window.SCENE_LENGTH - 1.0, () => on("#b"));
+</script></body></html>

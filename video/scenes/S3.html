@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+/* Left: the four steps. Right: one job, animated through them. */
+.steps{position:absolute;left:150px;top:0;bottom:0;width:520px;display:flex;flex-direction:column;justify-content:center;gap:46px}
+.step{opacity:.28;transition:opacity .5s ease}
+.step.on{opacity:1}
+.step .n{font-size:22px;color:var(--faint)}
+.step .t{font-size:46px;font-weight:600;letter-spacing:-.025em;margin-top:6px}
+.step .d{font-size:25px;color:var(--muted);margin-top:8px;line-height:1.35}
+
+.stagebox{position:absolute;left:760px;top:170px;width:1010px;height:740px;border:1px solid var(--line);border-radius:36px;background:var(--surface);overflow:hidden}
+.stagebox .grid{opacity:.8}
+.you{position:absolute;left:60px;top:300px;width:200px;padding:24px;border-radius:24px;border:1.5px solid var(--line2);background:var(--raised)}
+.you .lbl{font-size:22px;color:var(--muted)}
+.you .bal{font-size:42px;font-weight:600;margin-top:6px}
+.you .delta{font-size:28px;font-weight:600;margin-top:4px;height:34px}
+.node{position:absolute;width:190px;height:170px;padding:20px;border-radius:24px;border:1.5px solid var(--line2);background:var(--raised);
+  transition:border-color .4s, background .4s}
+.node .top{display:flex;justify-content:space-between;align-items:center}
+.node .k{width:42px;height:42px;border-radius:11px;background:rgb(255 255 255/.06);display:grid;place-items:center;font-size:21px}
+.node .r{font-size:22px;color:var(--muted)}
+.node .status{position:absolute;left:20px;bottom:20px;display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;
+  font-size:19px;font-weight:500;color:var(--faint);background:rgb(255 255 255/.04);transition:all .35s}
+.node .status i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.s-lock{color:var(--lock)!important;background:rgb(165 180 252/.1)!important}
+.s-ready{color:var(--fg)!important;background:rgb(236 236 239/.1)!important}
+.s-paid{color:var(--paid)!important;background:rgb(74 222 128/.1)!important}
+.s-fail{color:var(--fail)!important;background:rgb(248 113 113/.1)!important}
+.s-refund{color:var(--refund)!important;background:rgb(245 181 68/.1)!important}
+.slot{position:absolute;left:20px;top:78px;right:20px;height:34px;border-radius:10px;border:1.5px dashed var(--line2)}
+.edge{position:absolute;height:2px;background:var(--line2);transform-origin:0 50%;transition:background .4s}
+.edge.lit{background:var(--paid)}
+.chip{position:absolute;height:34px;padding:0 14px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:21px;font-weight:600;color:#0b0b0d;background:var(--lock);
+  transition:left .9s cubic-bezier(.5,0,.2,1), top .9s cubic-bezier(.5,0,.2,1), background .4s, opacity .4s, transform .4s}
+.proof{position:absolute;padding:6px 14px;border-radius:999px;font-size:19px;font-weight:500;color:var(--paid);background:rgb(74 222 128/.12);
+  box-shadow:inset 0 0 0 1.5px rgb(74 222 128/.35);opacity:0;transition:left 1s cubic-bezier(.5,0,.2,1),top 1s,opacity .3s}
+.kill{position:absolute;left:60px;top:560px;padding:16px 24px;border-radius:16px;font-size:24px;font-weight:500;color:var(--fail);
+  background:rgb(248 113 113/.1);box-shadow:inset 0 0 0 1.5px rgb(248 113 113/.35);opacity:0;transform:translateY(10px);transition:all .45s}
+.kill.on{opacity:1;transform:none}
+.kill.press{transform:scale(.94)}
+.killnote{position:absolute;left:60px;top:640px;font-size:24px;color:var(--muted);opacity:0;transition:opacity .5s}
+.killnote.on{opacity:1}
+</style></head><body><div class="grid"></div>
+
+<div class="steps">
+  <div class="step" id="st1"><p class="n mono">01</p><p class="t">Lock once</p><p class="d">One budget, split into capped, timed allowances.</p></div>
+  <div class="step" id="st2"><p class="n mono">02</p><p class="t">Release on proof</p><p class="d">Paid only after its inputs are proven on-chain.</p></div>
+  <div class="step" id="st3"><p class="n mono">03</p><p class="t">Refund the branch</p><p class="d">A stalled stage and everything after it come back.</p></div>
+  <div class="step" id="st4"><p class="n mono">04</p><p class="t">Revoke anytime</p><p class="d">Every unpaid stage, back in one call.</p></div>
+</div>
+
+<div class="stagebox">
+  <div class="grid"></div>
+  <div class="you"><p class="lbl">You</p><p class="bal num" id="bal">1.00</p><p class="delta num refund" id="delta"></p></div>
+
+
+  <div class="node" id="nA" style="left:310px;top:300px"><div class="top"><span class="k mono">A</span><span class="r">Researcher</span></div><div class="slot"></div><span class="status" id="sA"><i></i><span>Empty</span></span></div>
+  <div class="node" id="nB" style="left:560px;top:180px"><div class="top"><span class="k mono">B</span><span class="r">Builder</span></div><div class="slot"></div><span class="status" id="sB"><i></i><span>Empty</span></span></div>
+  <div class="node" id="nC" style="left:780px;top:420px"><div class="top"><span class="k mono">C</span><span class="r">Auditor</span></div><div class="slot"></div><span class="status" id="sC"><i></i><span>Empty</span></span></div>
+
+  <svg width="1010" height="740" style="position:absolute;inset:0;pointer-events:none">
+    <path id="pAB" d="M500,385 C530,385 530,265 560,265" stroke="#2e2e36" stroke-width="2" fill="none"/>
+    <path id="pBC" d="M750,265 C790,265 740,505 780,505" stroke="#2e2e36" stroke-width="2" fill="none"/>
+  </svg>
+
+  <div class="chip num" id="cA" style="left:80px;top:420px;width:160px;opacity:0">0.30</div>
+  <div class="chip num" id="cB" style="left:80px;top:420px;width:160px;opacity:0">0.50</div>
+  <div class="chip num" id="cC" style="left:80px;top:420px;width:160px;opacity:0">0.20</div>
+  <div class="proof mono" id="proof" style="left:330px;top:250px">proof ✓</div>
+
+  <div class="kill" id="kill">Revoke and refund</div>
+  <p class="killnote" id="killnote">Unpaid stages come back in one call.</p>
+</div>
+
+<script src="timeline.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const status = (n, cls, text) => { const s = $("s" + n); s.className = "status " + cls; s.lastElementChild.textContent = text; };
+  const move = (id, x, y, w) => { const e = $(id); e.style.left = x + "px"; e.style.top = y + "px"; if (w) e.style.width = w + "px"; };
+  // slot positions inside each node (node left + 20, node top + 78)
+  const slot = { A: [330, 378], B: [580, 258], C: [800, 498] };
+
+  const tLock = at("locks"), tPaid = at("paid"), tIf = at("If"), tRevoke = at("revoke");
+
+  // 01 Lock once
+  cue(tLock - 0.3, () => on("#st1"));
+  // each allowance appears as it leaves your balance
+  const send = (c, at, bal) => { $(c).style.opacity = 1; move(c, ...at, 150); $("bal").textContent = bal; };
+  cue(tLock + 0.3, () => send("cA", slot.A, "0.70"));
+  cue(tLock + 0.65, () => send("cB", slot.B, "0.20"));
+  cue(tLock + 1.0, () => send("cC", slot.C, "0.00"));
+  cue(tLock + 1.6, () => { status("A", "s-ready", "Ready"); status("B", "s-lock", "Locked"); status("C", "s-lock", "Locked"); });
+
+  // 02 Release on proof: A proves, gets paid, B becomes ready
+  cue(tPaid - 0.6, () => on("#st2"));
+  cue(tPaid - 0.4, () => { $("proof").style.opacity = 1; });
+  cue(tPaid + 0.3, () => { status("A", "s-paid", "Paid"); $("cA").style.background = "var(--paid)"; $("nA").style.borderColor = "rgb(74 222 128/.5)"; });
+  cue(tPaid + 0.9, () => { $("proof").style.opacity = 0; $("pAB").setAttribute("stroke", "#4ade80"); status("B", "s-ready", "Ready"); });
+
+  // 03 Refund the branch: B times out, B and C flow back to you
+  cue(tIf - 0.4, () => on("#st3"));
+  cue(tIf, () => { status("B", "s-fail", "Timed out"); $("nB").style.borderColor = "rgb(248 113 113/.55)"; });
+  cue(tIf + 0.7, () => { ["cB", "cC"].forEach((c) => ($(c).style.background = "var(--refund)")); move("cB", 80, 470, 160); move("cC", 80, 470, 160); status("C", "s-refund", "Refunded"); });
+  cue(tIf + 1.7, () => { $("cB").style.opacity = 0; $("cC").style.opacity = 0; $("bal").textContent = "0.70"; $("delta").textContent = "+0.70 back"; });
+
+  // 04 Revoke anytime
+  cue(tRevoke - 0.5, () => on("#st4"));
+  cue(tRevoke - 0.3, () => on("#kill"));
+  cue(tRevoke + 0.5, () => $("kill").classList.add("press"));
+  cue(tRevoke + 0.75, () => { $("kill").classList.remove("press"); on("#killnote"); });
+
+  window.SCENE_LENGTH = vo() + 1.0;
+</script></body></html>
